@@ -368,11 +368,13 @@ function drawPoster() {
     drawText(m[2], p[0] - 5, p[1] - 7, 2, WHITE);
   }
 
-  // Legend.
+  // Legend: the leading number is red, keying each line to its red marker.
   drawTextCentered('FIVE STORIES THAT DEFINED THE DAY', 682, 2, RED);
   const legendY = [712, 742, 772, 802, 832];
   for (let i = 0; i < LEGEND.length; i++) {
-    drawText(LEGEND[i], 72, legendY[i], 2, INK);
+    const sp = LEGEND[i].indexOf(' ');
+    drawText(LEGEND[i].slice(0, sp), 72, legendY[i], 2, RED);
+    drawText(LEGEND[i].slice(sp + 1), 96, legendY[i], 2, INK);
   }
 
   // ALSO strip.
